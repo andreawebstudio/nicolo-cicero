@@ -96,6 +96,28 @@
     });
   }
 
+  /* ---------- Approccio: le parole chiave si "accendono" scorrendo ---------- */
+  const principles = [...document.querySelectorAll('.principle')];
+  if (principles.length) {
+    if (reduce) {
+      principles.forEach((p) => p.classList.add('is-lit'));
+    } else {
+      let pTick = false;
+      const lightUp = () => {
+        const line = window.innerHeight * 0.68;
+        principles.forEach((p) => {
+          p.classList.toggle('is-lit', p.getBoundingClientRect().top < line);
+        });
+        pTick = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!pTick) { pTick = true; requestAnimationFrame(lightUp); }
+      }, { passive: true });
+      window.addEventListener('resize', lightUp);
+      lightUp();
+    }
+  }
+
   /* ---------- Come funziona: percorso che si "disegna" con lo scroll ---------- */
   const journey = document.getElementById('journey');
   if (journey) {

@@ -459,8 +459,8 @@ h3 {
   /* overlay bianco, ridotto per lasciar percepire la fotografia;
      leggermente più denso al centro per garantire la leggibilità */
   background:
-    radial-gradient(62% 58% at 50% 50%, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 100%),
-    rgba(255, 255, 255, .64);
+    radial-gradient(60% 56% at 50% 50%, rgba(255,255,255,.40) 0%, rgba(255,255,255,0) 100%),
+    rgba(255, 255, 255, .56);
 }
 .hero-content {
   position: relative;
@@ -615,121 +615,121 @@ h3 {
 }
 
 /* =========================================================
-   APPROCCIO — composizione "orbitale": la persona al centro
+   APPROCCIO — "manifesto" editoriale
+   Colonna introduttiva fissa + 4 principi con parole chiave
+   tipografiche che si "accendono" durante lo scroll.
+   Nessun cerchio, nessun box, nessuna foto, nessun numero.
    ========================================================= */
-.orbit {
-  position: relative;
+.manifesto {
   display: grid;
-  gap: 40px;
+  gap: clamp(36px, 2rem + 2vw, 56px);
   max-width: 1120px;
   margin-inline: auto;
 }
-.orbit-core {
-  position: relative;
-  justify-self: center;
-  width: clamp(220px, 64vw, 260px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-}
-.orbit-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid var(--deep);
-}
-.orbit-ring--1 { inset: 16%; opacity: .55; }
-.orbit-ring--2 { inset: 6%;  opacity: .28; }
-.orbit-ring--3 { inset: -4%; opacity: .45; border-style: dashed; border-color: var(--powder); }
-.orbit-ring--1::after,
-.orbit-ring--2::after {
-  /* piccoli "satelliti" sugli anelli */
-  content: "";
-  position: absolute;
-  width: 9px; height: 9px;
-  border-radius: 50%;
+.manifesto-sticky { text-align: center; max-width: 640px; margin-inline: auto; }
+.manifesto-rule {
+  display: block;
+  width: 56px; height: 2px;
+  margin: 0 auto 22px;
   background: var(--deep);
+  border-radius: 2px;
 }
-.orbit-ring--1::after { top: 10%; right: 10%; }
-.orbit-ring--2::after { bottom: 6%; left: 18%; width: 7px; height: 7px; }
-.orbit-center {
-  position: relative;
-  z-index: 1;
-  width: 54%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--soft-blue);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: 0 18px 40px rgba(52, 74, 98, .14), inset 0 0 0 1px rgba(52, 74, 98, .12);
-}
-.orbit-center-small {
+.manifesto-sticky p { color: var(--text-muted); line-height: 1.78; }
+.manifesto-sticky p + p { margin-top: 14px; }
+.manifesto-lead {
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: .72rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--deep);
-  opacity: .85;
-}
-.orbit-center-big {
-  margin-top: 2px;
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem);
-  letter-spacing: -.02em;
-  color: var(--deep);
+  font-size: clamp(1.15rem, 1.05rem + .45vw, 1.4rem);
+  line-height: 1.55 !important;
+  letter-spacing: -.01em;
+  color: var(--deep) !important;
 }
 
-.orbit-list { display: grid; gap: 34px; }
-.orbit-item {
+.manifesto-list { border-top: 1px solid var(--soft-blue); }
+.principle {
   position: relative;
+  padding: clamp(26px, 1.4rem + 1.2vw, 44px) 0;
+  border-bottom: 1px solid var(--soft-blue);
   text-align: center;
-  max-width: 460px;
-  margin-inline: auto;
 }
-.orbit-mark {
-  display: block;
-  position: relative;
-  width: 44px; height: 1.5px;
-  margin: 0 auto 16px;
-  background: var(--deep);
-}
-.orbit-mark::after {
+.principle::after {
+  /* linea d'accento che si estende quando il principio è in primo piano */
   content: "";
   position: absolute;
-  top: 50%; right: -4px;
-  width: 8px; height: 8px;
-  margin-top: -4px;
-  border-radius: 50%;
+  left: 50%; bottom: -1px;
+  width: 100%; height: 2px;
+  margin-left: -50%;
   background: var(--deep);
+  transform: scaleX(0);
+  transition: transform .8s var(--ease);
 }
-.orbit-item h3 { font-size: clamp(1.15rem, 1.08rem + .3vw, 1.32rem); margin-bottom: 8px; }
-.orbit-item p { color: var(--text-muted); line-height: 1.72; }
+.principle-word {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 1.4rem + 4.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+  color: var(--soft-blue);
+  -webkit-text-stroke: 1.2px var(--powder);
+  transition: color .6s var(--ease), -webkit-text-stroke-color .6s var(--ease), transform .6s var(--ease);
+  user-select: none;
+}
+@supports (-webkit-text-stroke: 1px black) {
+  .principle-word { color: transparent; }
+}
+.principle-body { margin-top: 16px; }
+.principle-body h3 {
+  font-size: clamp(1.15rem, 1.08rem + .3vw, 1.32rem);
+  margin-bottom: 8px;
+}
+.principle-body p {
+  max-width: 520px;
+  margin-inline: auto;
+  color: var(--text-muted);
+  line-height: 1.72;
+}
+
+/* Stato "in primo piano" (impostato via JS; senza JS tutto è acceso) */
+html:not(.js) .principle-word,
+.principle.is-lit .principle-word {
+  color: var(--deep);
+  -webkit-text-stroke-color: var(--deep);
+}
+html:not(.js) .principle::after,
+.principle.is-lit::after { transform: scaleX(1); }
+.js .principle-body { transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .principle:not(.is-lit) .principle-body { opacity: .45; transform: translateY(6px); }
 
 @media (min-width: 1024px) {
-  .orbit {
-    grid-template-columns: minmax(0, 1fr) 340px minmax(0, 1fr);
-    align-items: center;
-    gap: 0 clamp(32px, 4vw, 64px);
+  .manifesto {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(48px, 6vw, 96px);
+    align-items: start;
   }
-  .orbit-core { grid-column: 2; grid-row: 1; width: 340px; }
-  .orbit-list { display: contents; }
-  .orbit-item { margin: 0; max-width: none; }
-  .orbit-item--tl { grid-column: 1; grid-row: 1; align-self: start; text-align: right; padding-top: 10px; }
-  .orbit-item--bl { grid-column: 1; grid-row: 1; align-self: end;   text-align: right; padding-bottom: 10px; }
-  .orbit-item--tr { grid-column: 3; grid-row: 1; align-self: start; text-align: left;  padding-top: 10px; }
-  .orbit-item--br { grid-column: 3; grid-row: 1; align-self: end;   text-align: left;  padding-bottom: 10px; }
-  .orbit { min-height: 400px; }
-  /* i segni lineari puntano verso il centro */
-  .orbit-item--tl .orbit-mark, .orbit-item--bl .orbit-mark { margin: 0 0 16px auto; }
-  .orbit-item--tr .orbit-mark, .orbit-item--br .orbit-mark { margin: 0 auto 16px 0; }
-  .orbit-item--tr .orbit-mark::after, .orbit-item--br .orbit-mark::after { right: auto; left: -4px; }
-  .orbit-item--tl, .orbit-item--bl { padding-right: 8px; }
-  .orbit-item--tr, .orbit-item--br { padding-left: 8px; }
+  .manifesto-intro { height: 100%; }
+  .manifesto-sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 48px);
+    text-align: left;
+    margin: 0;
+    padding-top: clamp(26px, 1.4rem + 1.2vw, 44px);
+  }
+  .manifesto-rule { margin-left: 0; }
+  .principle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+  .principle::after { left: 0; margin-left: 0; transform-origin: left; }
+  .principle-body p { margin-inline: 0; }
+  .principle.is-lit .principle-word { transform: translateX(6px); }
 }
+@media (prefers-reduced-motion: reduce) {
+  .js .principle .principle-word { color: var(--deep); -webkit-text-stroke-color: var(--deep); }
+  .js .principle:not(.is-lit) .principle-body { opacity: 1; transform: none; }
+}
+
 
 .claim {
   max-width: 820px;
@@ -1004,7 +1004,7 @@ h3 {
 }
 
 /* =========================================================
-   FAQ — tendine color avorio su sfondo bianco
+   FAQ — tendine azzurre (#E8EEF4, come lo sfondo Contatti) su sfondo bianco
    ========================================================= */
 .faq {
   display: grid;
@@ -1013,7 +1013,7 @@ h3 {
   margin-inline: auto;
 }
 .faq-item {
-  background: var(--ivory);
+  background: var(--soft-blue);
   border-radius: 12px;
   transition: box-shadow .25s var(--ease);
 }
@@ -1249,11 +1249,6 @@ h3 {
   }
   .js .fade-up.is-visible { opacity: 1; transform: none; }
 
-  /* Approccio: gli anelli si espandono all'ingresso */
-  .js .orbit-core .orbit-ring { transform: scale(.82); transition: transform 1s var(--ease); }
-  .js .orbit-core.is-visible .orbit-ring { transform: none; }
-  .js .orbit-core .orbit-ring--2 { transition-delay: .12s; }
-  .js .orbit-core .orbit-ring--3 { transition-delay: .24s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
